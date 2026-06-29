@@ -1,0 +1,51 @@
+@use './reset.scss';
+@use './common.scss';
+@use './auth.scss';
+@use './dashboard.scss';
+
+
+
+@use './media.scss';
+
+.conv-dropdown {
+  background: #1e1e1e;
+  border: 0.5px solid #333;
+  border-radius: 10px;
+  padding: 6px;
+  min-width: 180px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.conv-dropdown .conv-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 14px;
+  width: 100%;
+  cursor: pointer;
+  border-radius: 6px;
+  text-align: left;
+  transition: background 0.15s;
+}
+
+.conv-dropdown .conv-dropdown-item:hover {
+  background: #2a2a2a;
+}
+
+.conv-dropdown .conv-dropdown-item.danger {
+  color: #ff4d4d;
+}
+
+.conv-dropdown .conv-dropdown-item.danger svg {
+  color: #ff4d4d;
+}
+
+.conv-dropdown .conv-dropdown-divider {
+  height: 0.5px;
+  background: #333;
+  margin: 4px 0;
+}

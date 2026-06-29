@@ -1,0 +1,97 @@
+@use './mixin.scss' as *;
+
+.post-card-wrapper {
+  @include flex-center;
+
+  .posts-wrapper {
+    width: 400px;
+    padding: 10px;
+
+    .post-card {
+      padding: 10px;
+      margin: 10px 0;
+      position: relative;
+      .author-info {
+        padding: 10px;
+        @include flex-space-between;
+
+        .profile {
+          @include flex-center;
+          gap: 10px;
+
+          img {
+            width: 40px;
+            height: 40px;
+            border-radius: 100%;
+          }
+        }
+
+
+        .options {
+          width: 150px;
+          padding: 10px;
+          border-radius: 10px;
+          position: absolute;
+          top: 30px;
+          right: 0;
+          background: #a09f9f53;
+          backdrop-filter: blur(20px);
+          text-align: center;
+          display: flex;
+          flex-direction: column;
+
+          button {
+            padding: 10px;
+            border: 1px solid white;
+            border-radius: 10px;
+            margin: 10px 0;
+            font-weight: 600;
+            transition: 0.5s;
+
+            &:hover {
+              background-color: #fff;
+              color: black;
+              transition: 0.5s;
+            }
+          }
+        }
+
+        svg {
+          width: 20px;
+          height: 20px;
+        }
+      }
+
+      .post {
+        width: 100%;
+        height: 350px;
+  
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+      }
+
+      .post-icon {
+        padding: 10px;
+        @include flex-space-between;
+
+        svg {
+          width: 22px;
+          height: 22px;
+        }
+
+        .left {
+          @include flex-left;
+          gap: 12px;
+        }
+
+        .btn {
+          @include flex-center;
+          gap: 8px;
+        }
+      }
+    }
+  }
+}

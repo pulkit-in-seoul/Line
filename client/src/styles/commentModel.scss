@@ -1,0 +1,232 @@
+@use './mixin.scss' as *;
+
+.cover-box {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  background-color: rgba(114, 114, 114, 0.345);
+}
+
+.comment-pouup-model {
+  @include flex-center;
+  position: fixed;
+  top: 10%;
+  background-color: black;
+
+  .cross {
+    position: absolute;
+    right: -100px;
+    top: 0%;
+
+    svg {
+      width: 30px;
+      height: 30px;
+    }
+  }
+
+  .back-btn {
+    display: none;
+    position: absolute;
+    top: 25px;
+    left: 7px;
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  .inner-container {
+    @include flex-space-between;
+    align-items: start;
+
+    .post {
+      width: 300px;
+      height: 445px;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    .right-section {
+      padding: 10px;
+      width: 400px;
+      height: 445px;
+      position: relative;
+
+      .author-info {
+        @include flex-space-between;
+        position: relative;
+        margin-bottom: 15px;
+
+        .profile {
+          @include flex-center;
+          gap: 10px;
+
+          img {
+            @include img;
+          }
+
+        }
+
+        .options {
+          width: 150px;
+          padding: 10px;
+          border-radius: 10px;
+          position: absolute;
+          top: 0px;
+          right: 0;
+          background: #a09f9f53;
+          backdrop-filter: blur(20px);
+          text-align: center;
+          display: flex;
+          flex-direction: column;
+
+          button {
+            padding: 10px;
+            border: 1px solid white;
+            border-radius: 10px;
+            margin: 10px 0;
+            font-weight: 600;
+            transition: 0.5s;
+
+            &:hover {
+              background-color: #fff;
+              color: black;
+              transition: 0.5s;
+            }
+          }
+        }
+
+        svg {
+          width: 20px;
+          height: 20px;
+        }
+      }
+
+      .author-caption {
+        margin-bottom: 15px;
+
+        .caption-and-profile {
+          @include flex-left;
+          gap: 10px;
+
+          img {
+
+            @include img;
+          }
+        }
+      }
+
+      .comments-section {
+        height: 230px;
+        overflow-y: auto;
+
+        .empty {
+          min-height: 250px;
+          @include flex-center;
+          font-weight: 600;
+          font-size: 20px;
+        }
+
+        .comment-box {
+          padding: 10px;
+
+          .profile {
+            @include flex-left;
+            gap: 10px;
+
+            img {
+              @include img;
+            }
+
+            h1 {
+              width: 80%;
+            }
+
+            .delete-btn {
+              opacity: 0.7;
+              margin-top: 10px;
+
+              svg {
+                width: 14px;
+                height: 14px;
+              }
+            }
+          }
+
+          h3 {
+            padding: 0 45px;
+            color: rgba(255, 255, 255, 0.643)
+          }
+        }
+
+        &::-webkit-scrollbar {
+          width: 6px;
+          /* 👈 yahan kam/zyada karo */
+        }
+
+        /* track */
+        &::-webkit-scrollbar-track {
+          background: #f1f1f1;
+          border-radius: 10px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+          background: #888;
+          border-radius: 10px;
+        }
+
+        /* hover effect */
+        &::-webkit-scrollbar-thumb:hover {
+          background: #555;
+        }
+      }
+
+      .post-icon {
+        @include flex-space-between;
+        margin-bottom: 10px;
+        padding: 10px;
+
+        .left {
+          @include flex-center;
+          gap: 10px;
+
+          .btn {
+            @include flex-center;
+            gap: 10px;
+          }
+        }
+
+        svg {
+          width: 22px;
+          height: 22px;
+        }
+      }
+
+      .input-wrapper {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 10px;
+        @include flex-space-between;
+
+        .comment-input-box {
+          resize: none;
+          height: 35px;
+
+          &::-webkit-scrollbar {
+            display: none;
+          }
+
+        }
+      }
+    }
+  }
+}

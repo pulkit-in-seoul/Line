@@ -1,0 +1,215 @@
+@use './mixin.scss' as *;
+@use './variable.scss' as *;
+
+@font-face {
+  font-family: "Billabong";
+  src: url("../assets/fonts/Billabong.otf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+.logo {
+  font-family: "Billabong", cursive;
+  font-size: 3.5rem;
+}
+
+textarea,
+input {
+  width: 100%;
+  padding: 10px;
+  min-height: 35px;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: transparent;
+}
+
+a {
+  text-decoration: none;
+  background: transparent;
+  color: $instagram-black;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.spinner {
+  min-width: 100%;
+  min-height: 100vh;
+  @include flex-center;
+  font-family: "Billabong", cursive;
+  font-size: 3.5rem;
+  background-color: black;
+}
+
+.empty {
+  width: 100%;
+  min-height: 65vh;
+  font-size: 30px;
+  font-weight: 600;
+  @include flex-center;
+}
+
+img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+
+
+.conv-dropdown {
+  background: #1e1e1e;
+  border: 0.5px solid #333;
+  border-radius: 10px;
+  padding: 6px;
+  min-width: 180px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.conv-dropdown .conv-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 14px;
+  width: 100%;
+  cursor: pointer;
+  border-radius: 6px;
+  text-align: left;
+  transition: background 0.15s;
+}
+
+.conv-dropdown .conv-dropdown-item:hover {
+  background: #2a2a2a;
+}
+
+.conv-dropdown .conv-dropdown-item.danger {
+  color: #ff4d4d;
+}
+
+.conv-dropdown .conv-dropdown-item.danger svg {
+  color: #ff4d4d;
+}
+
+.conv-dropdown .conv-dropdown-divider {
+  height: 0.5px;
+  background: #333;
+  margin: 4px 0;
+}
+
+.delete-popup {
+  position: fixed;
+  bottom: 0;
+  /* ✅ neeche se */
+  left: 50%;
+  /* ✅ center me */
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 420px;
+  /* ✅ chota size */
+  background: #1e1e1e;
+  border-radius: 20px 20px 0 0;
+  padding: 12px;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  animation: slideUp 0.25s ease;
+}
+
+.delete-popup .popup-preview {
+  padding: 10px 14px;
+  background: #2a2a2a;
+  border-radius: 10px;
+  margin-bottom: 6px;
+  border-left: 3px solid #3797f0;
+}
+
+.delete-popup .popup-preview p {
+  color: #aaa;
+  font-size: 12px;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.delete-popup .popup-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 14px;
+  /* ✅ chota font */
+  padding: 11px 14px;
+  /* ✅ choti padding */
+  border-radius: 10px;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  transition: background 0.2s;
+}
+
+.delete-popup .popup-btn:hover {
+  background: #2a2a2a;
+}
+
+.delete-popup .popup-btn svg {
+  color: #aaa;
+}
+
+.delete-popup .popup-btn.delete-everyone {
+  color: #ff4d4d;
+}
+
+.delete-popup .popup-btn.delete-everyone svg {
+  color: #ff4d4d;
+}
+
+.delete-popup .popup-btn.cancel-btn {
+  color: #888;
+  margin-top: 2px;
+  border-top: 1px solid #2a2a2a;
+  padding-top: 10px;
+}
+
+.delete-popup .popup-btn.cancel-btn svg {
+  color: #888;
+}
+
+.popup-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 99;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateX(-50%) translateY(100%);
+  }
+
+  to {
+    transform: translateX(-50%) translateY(0);
+  }
+}

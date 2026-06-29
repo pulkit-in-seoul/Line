@@ -1,0 +1,42 @@
+// Instagram Colors
+$instagram-yellow: #feda75;
+$instagram-orange: #fa7e1e;
+$instagram-pink: #d62976;
+$instagram-purple: #962fbf;
+$instagram-blue: #4f5bd5;
+
+$instagram-primary: #0095f6; // Follow button, links
+$instagram-primary-hover: #1877f2;
+
+$instagram-black: #262626;
+$instagram-dark-gray: #8e8e8e;
+$instagram-light-gray: #dbdbdb;
+$instagram-border: #dbdbdb;
+$instagram-background: #fafafa;
+$instagram-white: #ffffff;
+
+$instagram-success: #00c853;
+$instagram-error: #ed4956;
+
+$bg:          #0a0a0a;
+$surface:     #1a1a1a;
+$surface-2:   #242424;
+$surface-3:   #2e2e2e;
+$border:      rgba(255, 255, 255, 0.1);
+$border-focus: rgba(255, 255, 255, 0.35);
+$text:        #f5f5f5;
+$text-sub:    #a8a8a8;
+$text-muted:  #6b6b6b;
+$accent:      #3897f0;
+$success:     #2d9e6b;
+$radius:      14px;
+$radius-sm:   10px;
+$radius-xs:   8px;
+
+
+$instagram-gradient: linear-gradient(45deg,
+    $instagram-yellow,
+    $instagram-orange,
+    $instagram-pink,
+    $instagram-purple,
+    $instagram-blue);

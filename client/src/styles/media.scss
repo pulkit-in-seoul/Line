@@ -1,0 +1,68 @@
+@media (min-width:1150px) {
+  .dashboard-container {
+    .dashboard-inner-container {
+      .right-sidebar {
+        display: block;
+      }
+    }
+  }
+  .container{
+  max-width: 1500px;
+  }
+}
+
+
+@media (max-width:748px) {
+  .sidebar {
+    display: none;
+  }
+
+  .post-card {
+    .post {
+      width: 100%;
+    }
+  }
+
+  .feed-container .feed-inner-container {
+    width: 100%;
+  }
+
+  .comment-pouup-model {
+    top: 0;
+
+    .back-btn {
+      display: block;
+    }
+
+    .inner-container {
+      .post {
+        display: none;
+      }
+
+      .right-section {
+        height: 100vh;
+        padding: 20px;
+
+        .author-info {
+          margin-left: 15px;
+        }
+      }
+    }
+
+  }
+
+  .post-inner-container .modal .card {
+    display: none;
+  }
+
+  .post-inner-container {
+
+    .create-section {
+
+
+      .add-post-on-phone-screen {
+        display: block !important;
+      }
+    }
+  }
+}

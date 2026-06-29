@@ -1,0 +1,368 @@
+@use './mixin.scss' as *;
+
+@use './followersModel.scss';
+
+.profile-inner-container {
+  max-width: 745px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 30px 20px;
+  z-index: 1;
+
+  .profile-info-section {
+    width: 100%;
+    padding: 20px 0 40px 0;
+    border-bottom: 1px solid #262626;
+
+    .top-section {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      margin-bottom: 20px;
+
+      .profileImage {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        overflow: hidden;
+        flex-shrink: 0;
+
+        img {
+          cursor: pointer;
+        }
+
+      }
+
+      .info-section {
+        flex: 1;
+
+        .userName {
+          font-size: 26px;
+          font-weight: 300;
+        }
+
+        h3 {
+          margin: 10px;
+          font-weight: 500;
+          opacity: 0.7;
+          font-size: 15px;
+        }
+
+        .line-info {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          margin-bottom: 16px;
+
+          button {
+            @include flex-center;
+          }
+
+          .stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            h2 {
+              font-size: 16px;
+              font-weight: 600;
+              margin: 0;
+            }
+
+            span {
+              font-size: 14px;
+              color: #a8a8a8;
+            }
+          }
+        }
+      }
+    }
+
+    .bio-container {
+      margin: 15px 0;
+      text-transform: capitalize;
+
+      .bio {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.5;
+        word-break: break-word;
+        white-space: pre-wrap;
+      }
+
+      .bio-toggle {
+        background: none;
+        border: none;
+        padding: 0;
+        margin-top: 4px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #8e8e8e;
+        cursor: pointer;
+
+        &:hover {
+          color: #fff;
+        }
+      }
+    }
+
+    .btn-wrapper {
+      @include flex-space-between;
+      gap: 30px;
+
+      button {
+        width: 50%;
+        height: 45px;
+        border-radius: 10px;
+        background: #ffffff20;
+        backdrop-filter: blur(20px);
+        font-weight: 600;
+      }
+    }
+  }
+
+  .user-posts-wrapper {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+
+    .post {
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+
+      &:hover .overlay {
+        opacity: 1;
+      }
+
+      .coverbox {
+        display: none;
+      }
+
+      &:hover .coverbox {
+        display: block;
+        background: rgba(79, 79, 79, 0.096);
+        backdrop-filter: blur(20px);
+        @include flex-center;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        right: 0;
+
+        .like-wrapper {
+          @include flex-center;
+          gap: 10px;
+        }
+      }
+
+      .image {
+        width: 100%;
+        height: 100%;
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+        }
+      }
+
+      .overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        opacity: 0;
+        transition: opacity 0.2s ease;
+        color: #fff;
+        font-weight: 600;
+        font-size: 15px;
+      }
+    }
+  }
+
+  // ─── 1033px aur neeche ───────────────────────────────
+  @media (max-width: 1033px) {
+    padding: 20px 16px;
+
+    .profile-info-section {
+      .top-section {
+        gap: 24px;
+
+        .profileImage {
+          width: 90px;
+          height: 90px;
+        }
+
+        .info-section {
+          .userName {
+            font-size: 20px;
+          }
+
+          .line-info {
+            gap: 16px;
+
+            .stat {
+              h2 {
+                font-size: 14px;
+              }
+
+              span {
+                font-size: 12px;
+              }
+            }
+          }
+        }
+      }
+
+      .bio-container {
+        padding-left: 114px; // 90px image + 24px gap
+      }
+    }
+
+    .user-posts-wrapper {
+      gap: 2px;
+    }
+  }
+
+  // ─── 768px aur neeche (tablet) ───────────────────────
+  @media (max-width: 768px) {
+    padding: 16px 12px;
+
+    .profile-info-section {
+      .top-section {
+        gap: 20px;
+
+        .profileImage {
+          width: 77px;
+          height: 77px;
+        }
+
+        .info-section {
+          .userName {
+            font-size: 18px;
+          }
+        }
+      }
+
+      .bio-container {
+        padding-left: 0; // mobile pe bio full width
+        margin-top: 12px;
+      }
+    }
+
+    .user-posts-wrapper {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+  }
+
+  // ─── 480px aur neeche (mobile) ───────────────────────
+  @media (max-width: 480px) {
+    padding: 12px 0;
+
+    .profile-info-section {
+      padding: 12px 12px 24px 12px;
+
+      .top-section {
+        gap: 16px;
+
+        .profileImage {
+          width: 60px;
+          height: 60px;
+        }
+
+        .info-section {
+          .userName {
+            font-size: 16px;
+            margin-bottom: 10px;
+          }
+
+          .line-info {
+            gap: 12px;
+
+            .stat {
+              h2 {
+                font-size: 13px;
+              }
+
+              span {
+                font-size: 11px;
+              }
+            }
+          }
+        }
+      }
+
+      .bio-container {
+        padding-left: 0;
+      }
+    }
+
+    .user-posts-wrapper {
+      gap: 1px;
+    }
+  }
+}
+
+.image-model {
+  @include flex-center;
+  background: rgba(0, 0, 0, 0.233);
+  backdrop-filter: blur(20px);
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+
+  .image {
+    width: 400px;
+    height: 450px;
+    border-radius: 5px;
+  }
+
+  button {
+    width: 40px;
+    height: 40px;
+    position: absolute;
+    top: 20px;
+    background: #ffffff22;
+    backdrop-filter: blur(30px);
+    border-radius: 100%;
+    @include flex-center;
+
+    svg {
+      width: 30px;
+      height: 30px;
+    }
+  }
+}
+
+.loading-wrapper {
+  @include flex-center;
+  height: 80vh;
+
+  .spinner {
+    font-size: 32px;
+    color: #a8a8a8;
+    animation: spin 1s linear infinite;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
