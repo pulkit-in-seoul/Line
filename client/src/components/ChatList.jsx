@@ -170,7 +170,6 @@ const ChatList = ({ conversations, setConversations, currentUser, selectedChat, 
           style={{ position: 'fixed', top: menuPos.top, left: menuPos.left, zIndex: 999 }}
           onClick={(e) => e.stopPropagation()}
         >
-          {/* ✅ Muted hai toh Unmute dikhao */}
           <button className="conv-dropdown-item" onClick={() => {
             mutedConvs.includes(menuOpen)
               ? handleMute(menuOpen, null) // unmute

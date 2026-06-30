@@ -4,7 +4,6 @@
   background: #000;
   color: #fff;
   margin-left: 200px; // sidebar width
-  margin: 40px 0;
 
   // ── LEFT PANEL ──────────────────────────────────
   .chat-list {
@@ -75,6 +74,7 @@
 
     .conversation-list {
       overflow-y: auto;
+      background-color: black;
       flex: 1;
 
       .conversation-item {
@@ -170,7 +170,7 @@
     flex-direction: column;
     height: 100vh;
     overflow: hidden;
-
+    padding: 45px 0;
     .chatbox-header {
       display: flex;
       align-items: center;
@@ -441,10 +441,10 @@
       min-width: 100%;
       border-right: none;
 
-      // Tablet pe chatbox open hone par hide ho
       &.hidden {
         display: none;
       }
+
 
       .conversation-item {
         padding: 12px 15px;
