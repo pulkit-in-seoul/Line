@@ -70,9 +70,6 @@ export const sendMessage = async (req, res) => {
     const receiverSocketId = getReceiverSocketId(receiverId.toString());
     const senderSocketId = getReceiverSocketId(senderId.toString());
 
-    console.log("Receiver SocketId:", receiverSocketId);
-    console.log("Sender SocketId:", senderSocketId);
-
     if (receiverSocketId)
       io.to(receiverSocketId).emit("newMessage", newMessage);
     if (senderSocketId) io.to(senderSocketId).emit("newMessage", newMessage);
@@ -95,9 +92,7 @@ export const getMessage = async (req, res) => {
 
     let conversation = await Conversation.findOne({
       participants: { $all: [senderId, receiverId] },
-    })
-      .populate("messages")
-      .sort({ createdAt: -1 });
+    }).populate("messages");
 
     if (!conversation) {
       return res.status(200).json({ messages: [], success: true });
