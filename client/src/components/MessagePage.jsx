@@ -59,9 +59,6 @@ const MessagePage = () => {
     return () => socket.off("getOnlineUsers");
   }, []);
 
-  // ✅ EK HI listener — naya message aaye to poori list backend se refetch
-  // karke set kar do. Backend already lastMessageTime se sorted bhejta hai,
-  // isliye latest chat khud-ba-khud top pe aa jaayegi.
   useEffect(() => {
     if (!user?._id) return;
 

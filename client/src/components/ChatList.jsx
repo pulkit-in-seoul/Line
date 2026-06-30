@@ -137,19 +137,23 @@ const ChatList = ({ conversations, setConversations, currentUser, selectedChat, 
 
               <div className="conv-info">
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                  <h4>{other?.username}</h4>
-                  {/* ✅ Muted icon */}
+                  <h4>{other?.username || "Instagram User"}</h4>
                   {isMuted && <BsBellSlash size={12} color="#888" />}
                 </div>
                 <p className="last-msg">
-                  {conv.lastMessage?.length > 30
-                    ? conv.lastMessage.slice(0, 30) + "..."
-                    : conv.lastMessage}
+                  {(() => {
+                    const isOwnMsg = conv.lastMessageSender?.toString() === currentUser._id?.toString();
+                    const prefix = isOwnMsg ? "You: " : "";
+                    const msg = conv.lastMessage || "";
+                    const trimmed = msg.length > 30 ? msg.slice(0, 30) + "..." : msg;
+                    return prefix + trimmed;
+                  })()}
                   {conv.lastMessageTime && (
                     <span> · {formatDistanceToNow(new Date(conv.lastMessageTime), { addSuffix: false })}</span>
                   )}
                 </p>
               </div>
+
 
               {/* 3 Dots */}
               <button
