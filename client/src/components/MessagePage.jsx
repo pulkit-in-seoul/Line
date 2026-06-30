@@ -60,48 +60,37 @@ const MessagePage = () => {
     return () => socket.off("getOnlineUsers");
   }, []);
 
-  // Naya message aane par conversation list update + sabse upar le jao
   useEffect(() => {
-    if (!user?._id) return;
+  if (!user?._id) return;
 
-    const handleNewMessage = (msg) => {
-      console.log("FRONTEND newMessage:", msg);
+  const myId = String(user._id);
 
-      setConversations((prev) => {
-        const otherId =
-          msg.senderId?.toString() === user._id?.toString()
-            ? msg.receiverId?.toString()
-            : msg.senderId?.toString();
+  const handleNewMessage = (msg) => {
+    const senderId = String(msg.senderId);
+    const receiverId = String(msg.receiverId);
+    const otherId = senderId === myId ? receiverId : senderId;
 
-        console.log("otherId:", otherId);
-        console.log(
-          "conv participants:",
-          prev.map((c) => c.participants.map((p) => p._id?.toString()))
-        );
+    setConversations((prev) => {
+      const idx = prev.findIndex((conv) =>
+        conv.participants.some((p) => String(p._id) === otherId)
+      );
 
-        const idx = prev.findIndex((conv) =>
-          conv.participants.some((p) => p._id?.toString() === otherId)
-        );
+      if (idx === -1) return prev;
 
-        console.log("idx found:", idx);
+      const updatedConv = {
+        ...prev[idx],
+        lastMessage: msg.message,
+        lastMessageTime: msg.createdAt || new Date(),
+      };
 
-        if (idx === -1) return prev;
+      const rest = prev.filter((_, i) => i !== idx);
+      return [updatedConv, ...rest]; 
+    });
+  };
 
-        const updatedConv = {
-          ...prev[idx],
-          lastMessage: msg.message,
-          lastMessageTime: msg.createdAt || new Date(),
-        };
-
-        const rest = prev.filter((_, i) => i !== idx);
-        return [updatedConv, ...rest];
-      });
-    };
-
-    socket.on("newMessage", handleNewMessage);
-
-    return () => socket.off("newMessage", handleNewMessage);
-  }, [user?._id]);
+  socket.on("newMessage", handleNewMessage);
+  return () => socket.off("newMessage", handleNewMessage);
+}, [user?._id]);
 
   const getOtherUser = (conversation) =>
     conversation.participants.find(p => p._id !== user._id);
