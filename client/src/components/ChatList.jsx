@@ -142,7 +142,7 @@ const ChatList = ({ conversations, setConversations, currentUser, selectedChat, 
                 </div>
                 <p className="last-msg">
                   {(() => {
-                    const isOwnMsg = conv.lastMessageSender?.toString() === currentUser._id?.toString();
+                     const isOwnMsg = conv.lastMessageSender?.toString() === currentUser._id?.toString();
                     const prefix = isOwnMsg ? "You: " : "";
                     const msg = conv.lastMessage || "";
                     const trimmed = msg.length > 30 ? msg.slice(0, 30) + "..." : msg;
