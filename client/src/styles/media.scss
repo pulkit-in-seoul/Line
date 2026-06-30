@@ -90,14 +90,6 @@
     }
   }
 
-  .post-inner-container .modal {
-
-    .card,
-    .post-image {
-      display: none;
-    }
-
-  }
 
   .post-inner-container {
 
@@ -112,5 +104,17 @@
         }
       }
     }
+
+    .modal {
+      .card,
+      .post-image {
+        display: none;
+      }
+
+    }
+  }
+
+  .ep-inner {
+    margin: 40px 0;
   }
 }

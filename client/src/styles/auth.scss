@@ -11,7 +11,6 @@
 
 
     .form {
-      text-align: center;
       min-width: 350px;
       padding: 20px;
       border-radius: 10px;
@@ -25,6 +24,28 @@
         0 8px 32px rgba(245, 245, 245, 0.356);
 
       border-radius: 20px;
+
+      .logo {
+        text-align: center;
+      }
+
+      .form-top-section {
+        position: relative;
+        margin-bottom: 15px;
+
+        h2 {
+          text-align: center;
+          font-weight: 600;
+          color: #fff;
+          font-size: 22px;
+        }
+
+        a {
+          position: absolute;
+          bottom: 0;
+          left: 0;
+        }
+      }
 
       .input-wrapper {
         margin: 14px 0;
@@ -60,7 +81,9 @@
           }
         }
       }
-  color: #ff0000;
+
+      color: #ff0000;
+
       .forgot-btn {
         display: block;
         font-size: 15px;
