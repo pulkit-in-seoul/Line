@@ -14,8 +14,7 @@ const MessagePage = () => {
   const [selectedChat, setSelectedChat] = useState(null);
   const [onlineUsers, setOnlineUsers] = useState([]);
 
-  // ✅ Connection App.jsx already manage karta hai.
-  // Yahan sirf identity (re-)emit karte hain agar zaroorat ho.
+  // Connection App.jsx manage karta hai. Yahan sirf identity emit.
   useEffect(() => {
     if (user?._id) {
       socket.emit("identity", { userId: user._id });
@@ -60,37 +59,23 @@ const MessagePage = () => {
     return () => socket.off("getOnlineUsers");
   }, []);
 
+  // ✅ EK HI listener — naya message aaye to poori list backend se refetch
+  // karke set kar do. Backend already lastMessageTime se sorted bhejta hai,
+  // isliye latest chat khud-ba-khud top pe aa jaayegi.
   useEffect(() => {
-  if (!user?._id) return;
+    if (!user?._id) return;
 
-  const myId = String(user._id);
-
-  const handleNewMessage = (msg) => {
-    const senderId = String(msg?.senderId);
-    const receiverId = String(msg?.receiverId);
-    const otherId = senderId === myId ? receiverId : senderId;
-
-    setConversations((prev) => {
-      const idx = prev.findIndex((conv) =>
-        conv.participants.some((p) => String(p._id) === otherId)
+    const handleNewMessage = async () => {
+      const { data } = await axios.get(
+        `${serverUrl}/api/message/conversations`,
+        { withCredentials: true }
       );
+      setConversations(data.conversations);
+    };
 
-      if (idx === -1) return prev;
-
-      const updatedConv = {
-        ...prev[idx],
-        lastMessage: msg.message,
-        lastMessageTime: msg.createdAt || new Date(),
-      };
-
-      const rest = prev.filter((_, i) => i !== idx);
-      return [updatedConv, ...rest]; 
-    });
-  };
-
-  socket.on("newMessage", handleNewMessage);
-  return () => socket.off("newMessage", handleNewMessage);
-}, [user?._id]);
+    socket.on("newMessage", handleNewMessage);
+    return () => socket.off("newMessage", handleNewMessage);
+  }, [user?._id]);
 
   const getOtherUser = (conversation) =>
     conversation.participants.find(p => p._id !== user._id);
