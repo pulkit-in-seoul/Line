@@ -40,6 +40,10 @@
     width: 100%;
   }
 
+  .empty {
+    min-height: 25vh;
+  }
+
   .comment-pouup-model {
     margin: 40px 0;
     top: 0;
@@ -54,15 +58,16 @@
       }
 
       .right-section {
-        height: 92vh;
+        height: 90vh;
         padding: 20px;
+        width: 350px !important;
 
         .author-info {
           margin-left: 15px;
         }
 
         .comments-section {
-          height: 450px;
+          height: 400px;
         }
 
         .input-wrapper {

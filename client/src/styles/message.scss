@@ -434,7 +434,9 @@
   @media (max-width: 768px) {
     margin-left: 0;
     position: relative;
-
+ .no-chat-selected{
+  display: none;
+ }
     .chat-list {
       width: 100%;
       min-width: 100%;

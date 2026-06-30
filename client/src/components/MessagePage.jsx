@@ -4,8 +4,6 @@ import { serverUrl } from "../App";
 import { useSelector } from "react-redux";
 import ChatList from "./ChatList";
 import ChatBox from "./ChatBox";
-import { io } from "socket.io-client";
-import { useRef } from "react";
 import { useParams } from "react-router-dom";
 import { socket } from "../socket";
 
@@ -16,16 +14,15 @@ const MessagePage = () => {
   const [selectedChat, setSelectedChat] = useState(null);
   const [onlineUsers, setOnlineUsers] = useState([]);
 
-
-
+  // ✅ Connection App.jsx already manage karta hai.
+  // Yahan sirf identity (re-)emit karte hain agar zaroorat ho.
   useEffect(() => {
     if (user?._id) {
-      socket.io.opts.query = { userId: user._id };
-      socket.connect();
+      socket.emit("identity", { userId: user._id });
     }
-    return () => socket.disconnect();
-  }, [user]);
+  }, [user?._id]);
 
+  // Conversations fetch karna
   useEffect(() => {
     const fetchConversations = async () => {
       const { data } = await axios.get(
@@ -55,6 +52,56 @@ const MessagePage = () => {
     fetchConversations();
   }, [id]);
 
+  // Online users sunna
+  useEffect(() => {
+    socket.on("getOnlineUsers", (users) => {
+      setOnlineUsers(users);
+    });
+    return () => socket.off("getOnlineUsers");
+  }, []);
+
+  // Naya message aane par conversation list update + sabse upar le jao
+  useEffect(() => {
+    if (!user?._id) return;
+
+    const handleNewMessage = (msg) => {
+      console.log("FRONTEND newMessage:", msg);
+
+      setConversations((prev) => {
+        const otherId =
+          msg.senderId?.toString() === user._id?.toString()
+            ? msg.receiverId?.toString()
+            : msg.senderId?.toString();
+
+        console.log("otherId:", otherId);
+        console.log(
+          "conv participants:",
+          prev.map((c) => c.participants.map((p) => p._id?.toString()))
+        );
+
+        const idx = prev.findIndex((conv) =>
+          conv.participants.some((p) => p._id?.toString() === otherId)
+        );
+
+        console.log("idx found:", idx);
+
+        if (idx === -1) return prev;
+
+        const updatedConv = {
+          ...prev[idx],
+          lastMessage: msg.message,
+          lastMessageTime: msg.createdAt || new Date(),
+        };
+
+        const rest = prev.filter((_, i) => i !== idx);
+        return [updatedConv, ...rest];
+      });
+    };
+
+    socket.on("newMessage", handleNewMessage);
+
+    return () => socket.off("newMessage", handleNewMessage);
+  }, [user?._id]);
 
   const getOtherUser = (conversation) =>
     conversation.participants.find(p => p._id !== user._id);
@@ -66,7 +113,7 @@ const MessagePage = () => {
         className={selectedChat ? "hidden" : ""}
         setSelectedChat={setSelectedChat}
         conversations={conversations}
-        setConversations={setConversations} 
+        setConversations={setConversations}
         currentUser={user}
         selectedChat={selectedChat}
         setSelectedChat={setSelectedChat}

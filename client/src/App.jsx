@@ -29,16 +29,16 @@ const App = () => {
 
     return () => {
       socket.off("connect");
+      socket.disconnect();
     };
   }, []);
 
   useEffect(() => {
     if (user?._id) {
-      socket.emit("identity", {
-        userId: user?._id,
-      });
+      socket.emit("identity", { userId: user._id });
     }
   }, [user?._id]);
+
   return (
     <>
       <Outlet />

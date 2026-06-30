@@ -66,7 +66,6 @@ export const sendMessage = async (req, res) => {
       message,
     });
 
-    // ✅ Memory se socketId lo — DB se nahi
     const io = getIO();
     const receiverSocketId = getReceiverSocketId(receiverId.toString());
     const senderSocketId = getReceiverSocketId(senderId.toString());
@@ -96,7 +95,9 @@ export const getMessage = async (req, res) => {
 
     let conversation = await Conversation.findOne({
       participants: { $all: [senderId, receiverId] },
-    }).populate("messages");
+    })
+      .populate("messages")
+      .sort({ createdAt: -1 });
 
     if (!conversation) {
       return res.status(200).json({ messages: [], success: true });
@@ -184,7 +185,6 @@ export const readMessage = async (req, res) => {
   }
 };
 
-
 // controllers/conversation.controller.js
 export const deleteConversation = async (req, res) => {
   try {
@@ -204,7 +204,7 @@ export const deleteConversation = async (req, res) => {
 
     // Sirf apne liye delete — deletedFor array me add karo
     await Conversation.findByIdAndUpdate(convId, {
-      $addToSet: { deletedFor: userId }
+      $addToSet: { deletedFor: userId },
     });
 
     return res.status(200).json({ success: true, message: "Chat deleted" });
@@ -220,21 +220,21 @@ export const muteConversation = async (req, res) => {
     const { duration } = req.body; // '8h' | '1w' | 'always'
 
     let mutedUntil = null;
-    if (duration === '8h') {
+    if (duration === "8h") {
       mutedUntil = new Date(Date.now() + 8 * 60 * 60 * 1000);
-    } else if (duration === '1w') {
+    } else if (duration === "1w") {
       mutedUntil = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
     }
     // 'always' = null
 
     // Pehle purana mute hatao
     await Conversation.findByIdAndUpdate(convId, {
-      $pull: { mutedChats: { userId } }
+      $pull: { mutedChats: { userId } },
     });
 
     // Naya mute add karo
     await Conversation.findByIdAndUpdate(convId, {
-      $push: { mutedChats: { userId, mutedUntil } }
+      $push: { mutedChats: { userId, mutedUntil } },
     });
 
     return res.status(200).json({ success: true, message: "Muted" });
@@ -250,7 +250,7 @@ export const unmuteConversation = async (req, res) => {
     const { convId } = req.params;
 
     await Conversation.findByIdAndUpdate(convId, {
-      $pull: { mutedChats: { userId } }
+      $pull: { mutedChats: { userId } },
     });
 
     return res.status(200).json({ success: true, message: "Unmuted" });
