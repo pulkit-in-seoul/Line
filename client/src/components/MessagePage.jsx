@@ -66,8 +66,8 @@ const MessagePage = () => {
   const myId = String(user._id);
 
   const handleNewMessage = (msg) => {
-    const senderId = String(msg.senderId);
-    const receiverId = String(msg.receiverId);
+    const senderId = String(msg?.senderId);
+    const receiverId = String(msg?.receiverId);
     const otherId = senderId === myId ? receiverId : senderId;
 
     setConversations((prev) => {
