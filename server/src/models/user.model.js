@@ -71,6 +71,15 @@ const userSchema = new mongoose.Schema(
         ref: "Post",
       },
     ],
+    resetOtp: {
+      type: String,
+    },
+    isOtpVerified: {
+      type: Boolean,
+    },
+    otpExpires: {
+      type: Date,
+    },
     socketId: {
       type: String,
       default: "",

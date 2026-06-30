@@ -1,11 +1,13 @@
 import express from "express";
-import { login, logout, register } from "../controllers/auth.controller.js";
+import { login, logout, register, resetPassword, sendOtp, VerifyOtp } from "../controllers/auth.controller.js";
 
 const authRoute = express.Router();
 
 authRoute.post("/register",register);
 authRoute.post("/login",login);
 authRoute.get("/logout",logout);
-// authRoute.post("/forgot-password",);
+authRoute.post("/send-otp",sendOtp);
+authRoute.post("/verify-otp",VerifyOtp);
+authRoute.post("/reset-password",resetPassword);
 
 export default authRoute;
