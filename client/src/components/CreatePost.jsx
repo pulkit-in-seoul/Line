@@ -76,7 +76,6 @@ const CreatePost = () => {
                 <img src={frontendImage} alt="" />
               </div> :
               <div className="card">
-
                 <div className="header">
                   Create new post
                 </div>
@@ -108,11 +107,16 @@ const CreatePost = () => {
                 <div className="header">
                   Create new post
                 </div>
-                <p className='pera'>Add Post</p>
-                <label className="btn">
-                  <CiSquarePlus />
-                  <input type="file" hidden onChange={handleImage} />
-                </label>
+                {!frontendImage ? <>
+                  <p className='pera'>Add Post</p>
+                  <label className="btn">
+                    <CiSquarePlus />
+                    <input type="file" hidden onChange={handleImage} />
+                  </label>
+                </> :
+                  <div className='image'>
+                    <img src={frontendImage} alt="" />
+                  </div>}
               </div>
               <div className="profile">
                 <img src={user?.profileImage} alt="" />

@@ -81,6 +81,18 @@ const Profile = () => {
       console.log(error.response);
     }
   };
+
+
+  const handleLogout = async () => {
+    try {
+      const { data } = await axios.get(`${serverUrl}/api/auth/logout`, { withCredentials: true });
+      toast.success(data.message);
+      navigate('/login')
+    } catch (error) {
+      console.log(error.response);
+    }
+  }
+
   const onClose = () => setActiveTab(false)
   useEffect(() => {
     fetchUser();
@@ -146,6 +158,7 @@ const Profile = () => {
             user._id == profileUser?._id ?
               <div className="btn-wrapper">
                 <button onClick={() => navigate(`/edit-profile/${user._id}`)}>Edit Profile</button>
+                <button onClick={handleLogout}>Logout</button>
               </div>
               :
               <div className="btn-wrapper">
@@ -202,7 +215,7 @@ const Profile = () => {
         {
 
           activeTab &&
-          (activeTab == "followers" ? <FollowersModal data={followers} onClose={onClose}  /> : <FollowingModal data={following} onClose={onClose}  />
+          (activeTab == "followers" ? <FollowersModal data={followers} onClose={onClose} /> : <FollowingModal data={following} onClose={onClose} />
           )
         }
       </div>

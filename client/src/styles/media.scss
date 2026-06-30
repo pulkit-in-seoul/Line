@@ -1,3 +1,4 @@
+@use './mixin.scss' as *;
 @media (min-width:1150px) {
   .dashboard-container {
     .dashboard-inner-container {
@@ -6,8 +7,9 @@
       }
     }
   }
-  .container{
-  max-width: 1500px;
+
+  .container {
+    max-width: 1500px;
   }
 }
 
@@ -15,6 +17,17 @@
 @media (max-width:748px) {
   .sidebar {
     display: none;
+  }
+
+  .top-header,
+  .bottom-header {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .feed-container {
+    margin: 20px 0;
   }
 
   .post-card {
@@ -40,28 +53,63 @@
       }
 
       .right-section {
-        height: 100vh;
+        height: 90vh;
         padding: 20px;
 
         .author-info {
           margin-left: 15px;
+        }
+
+        .comments-section {
+          height: 450px;
+        }
+
+        .input-wrapper {
+          bottom: 20px;
         }
       }
     }
 
   }
 
-  .post-inner-container .modal .card {
-    display: none;
+  .search-wrapper {
+    margin: 40px 0;
+    width: 100%;
+    border-right: none;
+
+    .cross {
+      display: none;
+    }
+  }
+
+  .notifContainer {
+    margin: 40px 0;
+
+    .closeBtn {
+      display: none;
+    }
+  }
+
+  .post-inner-container .modal {
+
+    .card,
+    .post-image {
+      display: none;
+    }
+
   }
 
   .post-inner-container {
 
     .create-section {
-
-
       .add-post-on-phone-screen {
         display: block !important;
+      }
+
+      .caption-wrapper {
+        .caption {
+          min-height: 0px !important;
+        }
       }
     }
   }

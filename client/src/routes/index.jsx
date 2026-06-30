@@ -10,6 +10,8 @@ import Profile from '../components/Profile.jsx';
 import CreatePost from '../components/CreatePost.jsx';
 import EditProfile from '../components/EditProfile.jsx';
 import MessagePage from '../components/MessagePage.jsx';
+import Search from '../components/Search.jsx';
+import Notifications from '../components/Notifications.jsx';
 const routes = createBrowserRouter([
   {
     path: "/",
@@ -54,8 +56,16 @@ const routes = createBrowserRouter([
                 element: <CreatePost />
               },
               {
-                path: "/edit-profile/:id",
+                path: "edit-profile/:id",
                 element: <EditProfile />
+              },
+              {
+                path: 'search',
+                element: <Search />
+              },
+              {
+                path: "notifications",
+                element: <Notifications />
               }
             ]
           },

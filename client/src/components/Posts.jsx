@@ -16,6 +16,7 @@ const Posts = ({ posts }) => {
   const handleOffModel = () => {
     setToggle(false)
   }
+  
 
   return (
     <div className="post-card-wrapper">

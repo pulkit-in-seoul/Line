@@ -1,0 +1,76 @@
+@use './mixin.scss' as *;
+.search-wrapper {
+  text-align: left;
+  min-height: 100vh;
+  padding: 20px;
+  border-right: 1px solid rgba(245, 245, 245, 0.258);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 350px;
+  height: 100vh;
+  background: #000;
+
+  .cross {
+    position: absolute;
+    right: 10px;
+    top: 15px;
+
+    svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+
+  h1 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 15px;
+  }
+
+  .search-input-wrapper {
+    @include flex-left;
+    border: 1px solid rgba(245, 245, 245, 0.258);
+    border-radius: 10px;
+    padding: 0 10px;
+
+
+    input {
+      width: 300px;
+    }
+
+    svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+
+  .search-data {
+    overflow-y: auto;
+
+    .search-users {
+      .profile {
+        @include flex-left;
+        gap: 15px;
+        margin: 10px 0;
+        border-radius: 10px;
+        padding: 10px;
+        transition: 0.5s;
+
+        .image {
+          width: 50px;
+          height: 50px;
+          border-radius: 100%;
+          overflow: hidden;
+        }
+
+        &:hover {
+          transition: 0.5s;
+          background: #ffffff37;
+          backdrop-filter: blur(30px);
+        }
+      }
+    }
+  }
+
+}
