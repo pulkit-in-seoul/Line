@@ -1,0 +1,174 @@
+// ----------------------------------------------------------------------
+// CallPage.scss — full call screen: "calling..." state + connected state
+// ----------------------------------------------------------------------
+
+$black: #0d0f11;
+$panel: #2c2f33;
+$panel-light: #3a3d42;
+$danger: #e53939;
+$danger-hover: #cc2f2f;
+$text: #ffffff;
+$muted: #b8bcc2;
+
+$btn-size: 60px;
+
+.calling-screen {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: $black;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  // Remote peer's video — hidden until connected, then fills the screen
+  &__remote-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 0;
+  }
+
+  &--connected .calling-screen__remote-video {
+    opacity: 1;
+  }
+
+  // Self-preview box — top right while calling, shrinks to a corner overlay once connected
+  &__self-preview {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    width: 220px;
+    aspect-ratio: 3 / 4;
+    background: $panel;
+    border: 1px solid #55585d;
+    border-radius: 16px;
+    overflow: hidden;
+    z-index: 2;
+    transition: width 0.3s ease;
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+    }
+
+    @media (max-width: 640px) {
+      width: 110px;
+      top: 16px;
+      right: 16px;
+    }
+  }
+
+  &--connected &__self-preview {
+    width: 130px;
+
+    @media (max-width: 640px) {
+      width: 90px;
+    }
+  }
+
+  &__center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 48px;
+    text-align: center;
+    z-index: 1;
+  }
+
+  &__avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 3px solid $text;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: $panel-light;
+    margin-bottom: 16px;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__avatar-fallback {
+    font-size: 42px;
+    font-weight: 600;
+    color: $text;
+  }
+
+  &__name {
+    font-size: 24px;
+    font-weight: 700;
+    color: $text;
+    margin: 0 0 6px;
+  }
+
+  &__status {
+    font-size: 15px;
+    color: $muted;
+    margin: 0;
+  }
+
+  &__controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    padding: 28px 0 40px;
+    z-index: 2;
+    margin-top: auto;
+  }
+}
+
+.call-btn {
+  width: $btn-size;
+  height: $btn-size;
+  border-radius: 50%;
+  border: none;
+  background: $panel;
+  color: $text;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+
+  &:hover {
+    background: $panel-light;
+  }
+
+  &:active {
+    transform: scale(0.94);
+  }
+
+  &--active {
+    background: $text;
+    color: $black;
+
+    &:hover {
+      background: #e6e6e6;
+    }
+  }
+
+  &--hangup {
+    background: $danger;
+
+    &:hover {
+      background: $danger-hover;
+    }
+  }
+}

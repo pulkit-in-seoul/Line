@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import toast from "react-hot-toast";
 import { useSelector } from "react-redux";
 import { serverUrl } from "../App";
+import { useNavigate } from "react-router-dom";
 
 const FollowersModal = ({ data = [], onClose }) => {
   const [search, setSearch] = useState("");
@@ -10,6 +11,7 @@ const FollowersModal = ({ data = [], onClose }) => {
   const filteredData = data.filter((user) =>
     user.username.toLowerCase().includes(search.toLowerCase())
   );
+  const navigate = useNavigate();
 
   const followAndUnFollow = async (id) => {
     try {
@@ -42,14 +44,19 @@ const FollowersModal = ({ data = [], onClose }) => {
 
         <div className="userList">
           {filteredData.map((followerUser) => (
-            <div className="userItem" key={followerUser._id}>
+            <div className="userItem" key={followerUser._id} onClick={() => navigate(`/profile/${followerUser._id}`)}>
               <div className="left">
                 <img src={followerUser.profileImage} alt="" />
                 <div className="info">
                   <h4>{followerUser.username}</h4>
                 </div>
               </div>
-              {followerUser?._id != user._id && < button className="actionBtn" onClick={() => followAndUnFollow(followerUser?._id)}>
+              {followerUser?._id != user._id && < button className="actionBtn" onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                followAndUnFollow(followerUser?._id);
+              }}
+              >
                 {user.following.includes(followerUser._id) ? "Remove" : "Follow"}
               </button>}
             </div>

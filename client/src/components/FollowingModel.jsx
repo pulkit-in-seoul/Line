@@ -3,6 +3,7 @@ import toast from "react-hot-toast";
 import { useSelector } from "react-redux";
 import { serverUrl } from "../App";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 const FollowingModal = ({ data = [], onClose }) => {
   const [search, setSearch] = useState("");
@@ -10,6 +11,7 @@ const FollowingModal = ({ data = [], onClose }) => {
   const filteredData = data.filter((user) =>
     user.username.toLowerCase().includes(search.toLowerCase())
   );
+  const navigate = useNavigate();
   const followAndUnFollow = async (id) => {
     try {
       const { data } = await axios.post(`${serverUrl}/api/user/follow-or-unfollow/${id}`, {}, { withCredentials: true });
@@ -42,18 +44,21 @@ const FollowingModal = ({ data = [], onClose }) => {
 
         <div className="userList">
           {filteredData.map((followingUser) => (
-            <div className="userItem" key={followingUser._id}>
-
+            <div className="userItem" key={followingUser._id} onClick={() => navigate(`/profile/:${followingUser._id}`)}>
               <div className="left">
                 <img src={followingUser.profileImage} alt="" />
-
                 <div className="info">
                   <h4>{followingUser.username}</h4>
                 </div>
               </div>
-
               {followingUser?._id != user._id &&
-                <button className="actionBtn" onClick={() => followAndUnFollow(followingUser?._id)}>
+                <button className="actionBtn"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    followAndUnFollow(followingUser?._id);
+                  }}
+                >
                   Remove
                 </button>
               }

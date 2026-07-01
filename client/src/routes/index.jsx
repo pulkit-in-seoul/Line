@@ -12,6 +12,7 @@ import EditProfile from '../components/EditProfile.jsx';
 import MessagePage from '../components/MessagePage.jsx';
 import Search from '../components/Search.jsx';
 import Notifications from '../components/Notifications.jsx';
+import CallPage from '../pages/CallPage.jsx';
 const routes = createBrowserRouter([
   {
     path: "/",
@@ -69,7 +70,10 @@ const routes = createBrowserRouter([
               }
             ]
           },
-
+         {
+          path:"/call",
+          element:<CallPage/>
+         }
         ]
       }
     ]

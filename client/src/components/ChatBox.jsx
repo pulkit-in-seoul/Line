@@ -8,6 +8,8 @@ import { socket } from "../socket";
 import { BsTrash, BsTrash3, BsXLg, BsCheckCircle, BsCircle } from 'react-icons/bs';
 import { TbSendOff } from "react-icons/tb";
 import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
+
 const formatTime = (dateStr) => {
   const date = new Date(dateStr);
   return date.toLocaleTimeString("en-US", {
@@ -23,6 +25,7 @@ const ChatBox = ({ conversation, currentUser, otherUser, onlineUsers, onBack }) 
   const [selectedMessages, setSelectedMessages] = useState([]);
   const [selectMode, setSelectMode] = useState(false);
   const bottomRef = useRef(null);
+  const navigate = useNavigate();
 
 
   useEffect(() => {
@@ -76,45 +79,45 @@ const ChatBox = ({ conversation, currentUser, otherUser, onlineUsers, onBack }) 
     setNewMessage("");
   };
 
- const handleDelete = async (deleteFor) => {
-
-  if (deleteFor === 'everyone') {
-    // ✅ Check — koi bhi received message select hai?
-    const hasOtherMsg = selectedMessages.some(msgId => {
-      const msg = messages.find(m => m._id === msgId);
-      return msg?.senderId?.toString() !== currentUser._id?.toString();
-    });
-
-    if (hasOtherMsg) {
-      toast.error("You can delete only yours")
-      return; 
-    }
-  }
-
-  try {
-    await axios.delete(`${serverUrl}/api/message/delete`, {
-      data: { messageIds: selectedMessages, deleteFor },
-      withCredentials: true
-    });
+  const handleDelete = async (deleteFor) => {
 
     if (deleteFor === 'everyone') {
-      socket.emit('messagesDeleted', {
-        messageIds: selectedMessages,
-        deleteFor: 'everyone'
+      // ✅ Check — koi bhi received message select hai?
+      const hasOtherMsg = selectedMessages.some(msgId => {
+        const msg = messages.find(m => m._id === msgId);
+        return msg?.senderId?.toString() !== currentUser._id?.toString();
       });
+
+      if (hasOtherMsg) {
+        toast.error("You can delete only yours")
+        return;
+      }
     }
 
-    // UI se hatao
-    setMessages(prev =>
-      prev.filter(msg => !selectedMessages.includes(msg._id))
-    );
+    try {
+      await axios.delete(`${serverUrl}/api/message/delete`, {
+        data: { messageIds: selectedMessages, deleteFor },
+        withCredentials: true
+      });
 
-    cancelSelection();
+      if (deleteFor === 'everyone') {
+        socket.emit('messagesDeleted', {
+          messageIds: selectedMessages,
+          deleteFor: 'everyone'
+        });
+      }
 
-  } catch (err) {
-    console.log("Delete error:", err.response?.data);
-  }
-};
+      // UI se hatao
+      setMessages(prev =>
+        prev.filter(msg => !selectedMessages.includes(msg._id))
+      );
+
+      cancelSelection();
+
+    } catch (err) {
+      console.log("Delete error:", err.response?.data);
+    }
+  };
 
   useEffect(() => {
     socket.on('messagesSeen', ({ by }) => {
@@ -173,6 +176,16 @@ const ChatBox = ({ conversation, currentUser, otherUser, onlineUsers, onBack }) 
 
   const isOnline = onlineUsers.includes(otherUser._id);
 
+  const handleVideoCall = (chatPartner) => {
+    navigate("/call", {
+      state: {
+        roomId: `${currentUser._id}-${otherUser._id}`,
+        callerName: otherUser.username,
+        avatarUrl:otherUser.profileImage,
+      },
+    });
+  };
+
   return (
     <div className="chatbox">
       {/* Header */}
@@ -190,7 +203,7 @@ const ChatBox = ({ conversation, currentUser, otherUser, onlineUsers, onBack }) 
         </div>
         <div className="header-actions">
           <button><IoCallOutline /></button>
-          <button><BsCameraVideo /></button>
+          <button onClick={handleVideoCall}><BsCameraVideo /></button>
           <button><BsInfoCircle /></button>
         </div>
       </div>
