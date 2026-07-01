@@ -1,5 +1,4 @@
 import { useState, useRef, useEffect } from "react";
-import { formatDistanceToNow } from "date-fns";
 import { IoSearch } from 'react-icons/io5';
 import { MdOutlineEdit } from 'react-icons/md';
 import { BsThreeDotsVertical, BsBellSlash, BsBell, BsChatDots, BsTelephone, BsTrash } from 'react-icons/bs';
@@ -7,6 +6,27 @@ import { createPortal } from "react-dom";
 import { IoClose } from "react-icons/io5";
 import axios from "axios";
 import { serverUrl } from "../App";
+
+// ✅ Instagram jaisa short time format: 1w, 14h, 5m, wagera
+const formatChatTime = (date) => {
+  const now = new Date();
+  const diffMs = now - new Date(date);
+  const diffSec = Math.floor(diffMs / 1000);
+  const diffMin = Math.floor(diffSec / 60);
+  const diffHr = Math.floor(diffMin / 60);
+  const diffDay = Math.floor(diffHr / 24);
+  const diffWeek = Math.floor(diffDay / 7);
+  const diffMonth = Math.floor(diffDay / 30);
+  const diffYear = Math.floor(diffDay / 365);
+
+  if (diffSec < 60) return "now";
+  if (diffMin < 60) return `${diffMin}m`;
+  if (diffHr < 24) return `${diffHr}h`;
+  if (diffDay < 7) return `${diffDay}d`;
+  if (diffWeek < 4) return `${diffWeek}w`;
+  if (diffMonth < 12) return `${diffMonth}mo`;
+  return `${diffYear}y`;
+};
 
 const ChatList = ({ conversations, setConversations, currentUser, selectedChat, setSelectedChat, onlineUsers, getOtherUser }) => {
   const [menuOpen, setMenuOpen] = useState(null);
@@ -149,7 +169,7 @@ const ChatList = ({ conversations, setConversations, currentUser, selectedChat, 
                     return prefix + trimmed;
                   })()}
                   {conv.lastMessageTime && (
-                    <span> · {formatDistanceToNow(new Date(conv.lastMessageTime), { addSuffix: false })}</span>
+                    <span> · {formatChatTime(conv.lastMessageTime)}</span>
                   )}
                 </p>
               </div>
