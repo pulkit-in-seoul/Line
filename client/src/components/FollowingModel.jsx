@@ -44,7 +44,7 @@ const FollowingModal = ({ data = [], onClose }) => {
 
         <div className="userList">
           {filteredData.map((followingUser) => (
-            <div className="userItem" key={followingUser._id} onClick={() => navigate(`/profile/:${followingUser._id}`)}>
+            <div className="userItem" key={followingUser._id} onClick={() => navigate(`/profile/${followingUser._id}`)}>
               <div className="left">
                 <img src={followingUser.profileImage} alt="" />
                 <div className="info">
